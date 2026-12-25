@@ -106,7 +106,7 @@ export default function QuoteModal() {
             <div className="bg-[#0D0D0F] text-white px-6 py-5 flex items-center justify-between border-b-4 border-[#E63946] shrink-0">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E63946]">
-                  Custom Team Orders & Bulk Pricing
+                  Custom Team Orders
                 </p>
                 <h2 className="font-heading text-3xl font-extrabold uppercase tracking-tight leading-none mt-1">
                   Request a Quote

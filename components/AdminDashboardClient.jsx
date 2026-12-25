@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 import AdminProductForm from './AdminProductForm';
 import { useApp } from './AppProvider';
-import { formatPrice, CATEGORY_NAMES } from '@/lib/constants';
+import { CATEGORY_NAMES } from '@/lib/constants';
 
 const QUOTE_STATUSES = ['New', 'Contacted', 'Quoted', 'Closed'];
 
@@ -392,7 +392,6 @@ export default function AdminDashboardClient({
                     <tr className="bg-[#0D0D0F] text-white text-[11px] uppercase tracking-widest">
                       <th className="py-4 px-5 font-bold">Product</th>
                       <th className="py-4 px-5 font-bold">Category</th>
-                      <th className="py-4 px-5 font-bold">Price</th>
                       <th className="py-4 px-5 font-bold">Images</th>
                       <th className="py-4 px-5 font-bold text-right">Actions</th>
                     </tr>
@@ -400,7 +399,7 @@ export default function AdminDashboardClient({
                   <tbody>
                     {filteredProducts.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="py-16 text-center text-zinc-500 text-sm">
+                        <td colSpan={4} className="py-16 text-center text-zinc-500 text-sm">
                           No products found. Click <strong>Add New Product</strong> to publish one.
                         </td>
                       </tr>
@@ -444,9 +443,6 @@ export default function AdminDashboardClient({
                             <span className="inline-block px-2.5 py-1 rounded-md bg-[#0D0D0F] text-white text-[10px] font-bold uppercase tracking-wider">
                               {product.category}
                             </span>
-                          </td>
-                          <td className="py-3.5 px-5 font-heading text-xl font-extrabold text-[#0D0D0F]">
-                            {formatPrice(product.price)}
                           </td>
                           <td className="py-3.5 px-5 text-xs font-semibold text-zinc-600">
                             {(product.images || []).length}

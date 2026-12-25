@@ -34,12 +34,6 @@ export async function GET(request) {
     }
 
     switch (sort) {
-      case 'price-asc':
-        products.sort((a, b) => Number(a.price) - Number(b.price));
-        break;
-      case 'price-desc':
-        products.sort((a, b) => Number(b.price) - Number(a.price));
-        break;
       case 'title-asc':
         products.sort((a, b) => a.title.localeCompare(b.title));
         break;
@@ -66,16 +60,12 @@ export async function POST(request) {
     const body = await request.json();
     const title = String(body?.title || '').trim();
     const category = String(body?.category || '').trim();
-    const price = Number(body?.price);
 
     if (!title) {
       return NextResponse.json({ error: 'Product title is required.' }, { status: 400 });
     }
     if (!CATEGORY_NAMES.includes(category)) {
       return NextResponse.json({ error: 'Please select a valid category.' }, { status: 400 });
-    }
-    if (!Number.isFinite(price) || price < 0) {
-      return NextResponse.json({ error: 'Price must be a valid non-negative number.' }, { status: 400 });
     }
 
     const images = Array.isArray(body?.images)
@@ -97,7 +87,6 @@ export async function POST(request) {
     const created = await addProduct({
       title,
       category,
-      price,
       description: body?.description || '',
       fabricSpecs: body?.fabricSpecs || '',
       images,

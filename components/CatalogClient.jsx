@@ -80,11 +80,7 @@ export default function CatalogClient({ initialProducts = [] }) {
     });
 
     list = [...list];
-    if (sort === 'price-asc') {
-      list.sort((a, b) => Number(a.price) - Number(b.price));
-    } else if (sort === 'price-desc') {
-      list.sort((a, b) => Number(b.price) - Number(a.price));
-    } else if (sort === 'title-asc') {
+    if (sort === 'title-asc') {
       list.sort((a, b) => a.title.localeCompare(b.title));
     } else {
       list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
@@ -166,8 +162,6 @@ export default function CatalogClient({ initialProducts = [] }) {
                 className="text-xs font-bold uppercase tracking-wider bg-transparent focus:outline-none text-[#0D0D0F] cursor-pointer"
               >
                 <option value="newest">Newest First</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
                 <option value="title-asc">Name: A to Z</option>
               </select>
             </div>

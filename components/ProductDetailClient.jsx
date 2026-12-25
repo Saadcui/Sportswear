@@ -15,7 +15,6 @@ import {
 import { useApp } from './AppProvider';
 import ProductCard from './ProductCard';
 import {
-  formatPrice,
   buildWhatsAppUrl,
   COMPANY_INFO,
 } from '@/lib/constants';
@@ -40,7 +39,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
   };
 
   const whatsappInquiryUrl = buildWhatsAppUrl(
-    `Hi ${COMPANY_INFO.name}! I'm interested in:\n• Product: ${product.title}\n• Category: ${product.category}\n• Unit Price: ${formatPrice(product.price)}\n\nCould you share customization options and bulk pricing?`
+    `Hi ${COMPANY_INFO.name}! I'm interested in:\n• Product: ${product.title}\n• Category: ${product.category}\n\nCould you share customization options and bulk order details?`
   );
 
   return (
@@ -126,14 +125,6 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               <h1 className="font-heading text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#0D0D0F] leading-[0.95] mt-2">
                 {product.title}
               </h1>
-              <div className="flex items-baseline gap-3 mt-4">
-                <span className="font-heading text-4xl font-extrabold text-[#0D0D0F]">
-                  {formatPrice(product.price)}
-                </span>
-                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                  Base unit price · Bulk discounts on 10+ sets
-                </span>
-              </div>
             </div>
 
             {product.description && (

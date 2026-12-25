@@ -3,7 +3,6 @@
     "id": "fitera-soccer-01",
     "title": "Apex Pro Sublimated Soccer Kit",
     "category": "Soccer",
-    "price": 38,
     "sizes": [
       "XS",
       "S",
@@ -42,7 +41,6 @@
     "id": "fitera-basketball-01",
     "title": "CourtPulse Reversible Basketball Uniform",
     "category": "Basketball",
-    "price": 44,
     "sizes": [
       "S",
       "M",
@@ -81,7 +79,6 @@
     "id": "fitera-football-01",
     "title": "Gridiron Titanium Padded Jersey",
     "category": "American Football",
-    "price": 58,
     "sizes": [
       "S",
       "M",
@@ -120,7 +117,6 @@
     "id": "fitera-hockey-01",
     "title": "Glacier Force Pro Ice Hockey Sweater",
     "category": "Ice Hockey",
-    "price": 62,
     "sizes": [
       "S",
       "M",
@@ -159,7 +155,6 @@
     "id": "fitera-rugby-01",
     "title": "IronClad Scrum Rugby Match Shirt",
     "category": "Rugby",
-    "price": 49,
     "sizes": [
       "S",
       "M",
@@ -198,7 +193,6 @@
     "id": "fitera-baseball-01",
     "title": "Diamond Elite Full-Button Jersey",
     "category": "Baseball",
-    "price": 42,
     "sizes": [
       "XS",
       "S",
@@ -238,7 +232,6 @@
     "id": "fitera-volleyball-01",
     "title": "NetStrike Aero Volleyball Kit",
     "category": "Volleyball",
-    "price": 36,
     "sizes": [
       "XS",
       "S",
@@ -277,7 +270,6 @@
     "id": "fitera-hoodie-01",
     "title": "Apex Heavyweight Tech Fleece Hoodie",
     "category": "Hoodies",
-    "price": 54,
     "sizes": [
       "XS",
       "S",
@@ -317,7 +309,6 @@
     "id": "fitera-tracksuit-01",
     "title": "Velocity Woven Squad Tracksuit",
     "category": "Tracksuit",
-    "price": 78,
     "sizes": [
       "XS",
       "S",
@@ -357,7 +348,6 @@
     "id": "fitera-jacket-01",
     "title": "StormShield Coach Sideline Jacket",
     "category": "Jackets",
-    "price": 85,
     "sizes": [
       "S",
       "M",
@@ -396,7 +386,6 @@
     "id": "fitera-bag-01",
     "title": "ProHaul Ventilated Team Duffel Bag",
     "category": "Bags",
-    "price": 46,
     "sizes": [
       "One Size"
     ],

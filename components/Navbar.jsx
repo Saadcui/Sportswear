@@ -87,11 +87,14 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-18 py-3 gap-4">
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="relative w-9 h-9 rounded-lg bg-[#E63946] flex items-center justify-center transform -skew-x-6 group-hover:skew-x-0 transition-transform">
-              <span className="font-heading text-white text-2xl font-extrabold leading-none tracking-tighter skew-x-6 group-hover:skew-x-0 transition-transform">
-                F
-              </span>
-            </div>
+            <Image
+              src="/images/logo.png"
+              alt="Fitera Sports logo"
+              width={40}
+              height={40}
+              priority
+              className="w-10 h-10 object-contain"
+            />
             <div className="leading-none">
               <span className="font-heading text-2xl font-extrabold tracking-tight text-white uppercase block">
                 FITERA
@@ -309,13 +312,13 @@ export default function Navbar() {
                   <div className="col-span-3 rounded-xl bg-gradient-to-br from-[#E63946] to-[#991B1B] p-5 text-white flex flex-col justify-between">
                     <div>
                       <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/80">
-                        Custom Sublimation
+                        Custom Sportsmwear
                       </span>
                       <h3 className="font-heading text-2xl font-extrabold uppercase leading-tight mt-1">
                         Outfit Your Entire Squad
                       </h3>
                       <p className="text-xs text-white/90 mt-2 leading-relaxed">
-                        Free digital mockups, pro-cut sizing & bulk pricing starting at 10 sets.
+                        Pro-cut sizing, and personalized kit details for your squad.
                       </p>
                     </div>
                     <button

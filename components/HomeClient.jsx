@@ -1,15 +1,16 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Layers,
   ShieldCheck,
   Globe2,
-  BadgePercent,
   Sparkles,
   FileText,
   MessageCircle,
@@ -28,8 +29,8 @@ import { useApp } from './AppProvider';
 const TRUST_ITEMS = [
   {
     icon: Layers,
-    title: 'Custom Sublimation',
-    desc: 'Edge-to-edge zero-fade graphics, crests, player names & sponsor prints.',
+    title: 'Custom Sportswear',
+    desc: 'Jerseys, warm-ups, and training gear designed around your club colors and sport.',
   },
   {
     icon: ShieldCheck,
@@ -42,15 +43,52 @@ const TRUST_ITEMS = [
     desc: 'Reliable express air freight shipping to clubs & academies worldwide.',
   },
   {
-    icon: BadgePercent,
-    title: 'Bulk Pricing',
-    desc: 'Factory-direct tiered discounts starting from just 10 custom team sets.',
+    icon: Sparkles,
+    title: 'Personalized Team Kits',
+    desc: 'Add club crests, player names, numbers, and sponsor details to your teamwear.',
+  },
+];
+
+const HOME_BANNERS = [
+  {
+    image: '/images/banner.jpeg',
+    alt: 'Custom Fitera team jerseys',
+  },
+  {
+    image: '/images/banner1.jpeg',
+    alt: 'Fitera athletes wearing custom teamwear',
+  },
+  {
+    image: '/images/banner2.jpeg',
+    alt: 'Fitera team training in custom sportswear',
   },
 ];
 
 export default function HomeClient({ products = [] }) {
   const { openQuoteModal } = useApp();
   const [featuredTab, setFeaturedTab] = useState('All');
+  const [activeBanner, setActiveBanner] = useState(0);
+  const [bannerPaused, setBannerPaused] = useState(false);
+
+  useEffect(() => {
+    if (bannerPaused) return undefined;
+
+    const timer = window.setInterval(() => {
+      setActiveBanner((current) => (current + 1) % HOME_BANNERS.length);
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, [bannerPaused]);
+
+  const showPreviousBanner = () => {
+    setActiveBanner((current) =>
+      current === 0 ? HOME_BANNERS.length - 1 : current - 1
+    );
+  };
+
+  const showNextBanner = () => {
+    setActiveBanner((current) => (current + 1) % HOME_BANNERS.length);
+  };
 
   const filterTabs = ['All', 'Team Sports', 'Apparel & Gear'];
 
@@ -97,7 +135,73 @@ export default function HomeClient({ products = [] }) {
         </div>
       </section>
 
-      {/* 3. Shop by Sport (All 7 Team Sports) */}
+      {/* 3. Featured Banner Carousel */}
+      <section
+        className="bg-[#F4F4F5] py-6 sm:py-8"
+        onMouseEnter={() => setBannerPaused(true)}
+        onMouseLeave={() => setBannerPaused(false)}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative h-[220px] sm:h-[300px] lg:h-[390px] rounded-2xl overflow-hidden bg-[#0D0D0F] border border-zinc-200 shadow-sm">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={HOME_BANNERS[activeBanner].image}
+                initial={{ opacity: 0, scale: 1.02 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0"
+              >
+                <Image
+                  src={HOME_BANNERS[activeBanner].image}
+                  alt={HOME_BANNERS[activeBanner].alt}
+                  fill
+                  priority={activeBanner === 0}
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  className="object-cover"
+                />
+              </motion.div>
+            </AnimatePresence>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D0F]/55 via-transparent to-[#0D0D0F]/20" />
+
+            <button
+              type="button"
+              onClick={showPreviousBanner}
+              aria-label="Previous banner"
+              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#0D0D0F]/75 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-[#E63946] transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={showNextBanner}
+              aria-label="Next banner"
+              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#0D0D0F]/75 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-[#E63946] transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2">
+              {HOME_BANNERS.map((banner, index) => (
+                <button
+                  type="button"
+                  key={banner.image}
+                  onClick={() => setActiveBanner(index)}
+                  aria-label={`Show banner ${index + 1}`}
+                  aria-current={activeBanner === index}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    activeBanner === index
+                      ? 'w-8 bg-[#E63946]'
+                      : 'w-2 bg-white/70 hover:bg-white'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Shop by Sport (All 7 Team Sports) */}
       <section id="shop-by-sport" className="bg-white py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <RevealOnScroll className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
@@ -240,7 +344,7 @@ export default function HomeClient({ products = [] }) {
             </h2>
 
             <p className="text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed">
-              Send us your team crest, colors, and roster sizing. We deliver digital 3D mockups, match-grade sublimated fabrics, embroidered crests, and doorstep global shipping — built to your exact schedule.
+              Send us your team crest, colors, and roster sizing. We create digital 3D mockups, performance-ready teamwear, embroidered crests, and dependable global delivery — built to your schedule.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
@@ -350,7 +454,7 @@ export default function HomeClient({ products = [] }) {
                 Engineered For Clubs That Refuse Average.
               </h2>
               <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
-                From local Sunday leagues to international academies, Fitera Sports manufactures performance sportswear with uncompromising stitch precision, athletic pattern grading, and vibrant full-sublimation color accuracy.
+                From local Sunday leagues to international academies, Fitera Sports creates performance sportswear with careful stitch work, athletic pattern grading, custom colors, and clear club branding.
               </p>
               <div className="grid grid-cols-3 gap-4 pt-3">
                 <div className="rounded-xl bg-white border border-zinc-200 p-4">
