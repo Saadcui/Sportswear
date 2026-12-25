@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -10,11 +10,8 @@ import { useApp } from './AppProvider';
 
 export default function ProductCard({ product }) {
   const { openQuoteModal } = useApp();
-  const [selectedColorIdx, setSelectedColorIdx] = useState(0);
 
   const imageUrl = product.images?.[0]?.url || '/images/sport-basketball.jpg';
-  const colors = Array.isArray(product.colors) ? product.colors : [];
-  const activeColor = colors[selectedColorIdx] || null;
 
   const handleQuickQuote = (e) => {
     e.preventDefault();
@@ -22,7 +19,6 @@ export default function ProductCard({ product }) {
     openQuoteModal({
       category: product.category,
       productTitle: product.title,
-      preferences: activeColor ? `Color: ${activeColor.name}` : '',
     });
   };
 
@@ -87,12 +83,6 @@ export default function ProductCard({ product }) {
               {product.title}
             </h3>
           </Link>
-          {product.sizes?.length > 0 && (
-            <p className="text-[11px] text-zinc-500 mt-1">
-              Sizes: {product.sizes.slice(0, 4).join(', ')}
-              {product.sizes.length > 4 ? ` +${product.sizes.length - 4}` : ''}
-            </p>
-          )}
         </div>
 
         <div className="flex items-center justify-between pt-2 border-t border-zinc-100">
@@ -105,31 +95,6 @@ export default function ProductCard({ product }) {
             </span>
           </div>
 
-          {/* Interactive Color Swatches */}
-          {colors.length > 0 && (
-            <div className="flex items-center gap-1.5" aria-label="Color options">
-              {colors.slice(0, 4).map((swatch, idx) => {
-                const isSelected = idx === selectedColorIdx;
-                return (
-                  <motion.button
-                    key={`${swatch.name}-${idx}`}
-                    type="button"
-                    whileHover={{ scale: 1.2 }}
-                    whileTap={{ scale: 0.9 }}
-                    onClick={() => setSelectedColorIdx(idx)}
-                    title={swatch.name}
-                    aria-label={`Select color ${swatch.name}`}
-                    className={`w-4 h-4 rounded-full transition-all cursor-pointer ${
-                      isSelected
-                        ? 'ring-2 ring-offset-2 ring-[#E63946]'
-                        : 'ring-1 ring-zinc-300'
-                    }`}
-                    style={{ backgroundColor: swatch.hex }}
-                  />
-                );
-              })}
-            </div>
-          )}
         </div>
       </div>
     </motion.article>

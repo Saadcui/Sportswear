@@ -393,7 +393,6 @@ export default function AdminDashboardClient({
                       <th className="py-4 px-5 font-bold">Product</th>
                       <th className="py-4 px-5 font-bold">Category</th>
                       <th className="py-4 px-5 font-bold">Price</th>
-                      <th className="py-4 px-5 font-bold">Sizes</th>
                       <th className="py-4 px-5 font-bold">Images</th>
                       <th className="py-4 px-5 font-bold text-right">Actions</th>
                     </tr>
@@ -401,7 +400,7 @@ export default function AdminDashboardClient({
                   <tbody>
                     {filteredProducts.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="py-16 text-center text-zinc-500 text-sm">
+                        <td colSpan={5} className="py-16 text-center text-zinc-500 text-sm">
                           No products found. Click <strong>Add New Product</strong> to publish one.
                         </td>
                       </tr>
@@ -448,9 +447,6 @@ export default function AdminDashboardClient({
                           </td>
                           <td className="py-3.5 px-5 font-heading text-xl font-extrabold text-[#0D0D0F]">
                             {formatPrice(product.price)}
-                          </td>
-                          <td className="py-3.5 px-5 text-xs text-zinc-600">
-                            {(product.sizes || []).join(', ')}
                           </td>
                           <td className="py-3.5 px-5 text-xs font-semibold text-zinc-600">
                             {(product.images || []).length}

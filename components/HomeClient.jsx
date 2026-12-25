@@ -13,7 +13,6 @@ import {
   Sparkles,
   FileText,
   MessageCircle,
-  Ruler,
 } from 'lucide-react';
 import Hero from './Hero';
 import ProductCard from './ProductCard';
@@ -50,7 +49,7 @@ const TRUST_ITEMS = [
 ];
 
 export default function HomeClient({ products = [] }) {
-  const { openQuoteModal, openSizeChart } = useApp();
+  const { openQuoteModal } = useApp();
   const [featuredTab, setFeaturedTab] = useState('All');
 
   const filterTabs = ['All', 'Team Sports', 'Apparel & Gear'];
@@ -177,13 +176,6 @@ export default function HomeClient({ products = [] }) {
                 Off-Field & Training Gear
               </h2>
             </div>
-            <button
-              onClick={() => openSizeChart('regular')}
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0D0D0F] hover:text-[#E63946] transition-colors cursor-pointer"
-            >
-              <Ruler className="w-4 h-4" />
-              Compare Fit Guide
-            </button>
           </RevealOnScroll>
 
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

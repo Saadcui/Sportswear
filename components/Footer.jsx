@@ -14,7 +14,7 @@ import { useApp } from './AppProvider';
 
 export default function Footer() {
   const pathname = usePathname();
-  const { openQuoteModal, openSizeChart } = useApp();
+  const { openQuoteModal } = useApp();
 
   if (pathname?.startsWith('/admin')) return null;
 
@@ -119,12 +119,6 @@ export default function Footer() {
               >
                 Request Quote
                 <ArrowUpRight className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => openSizeChart('regular')}
-                className="w-full inline-flex items-center justify-center rounded-lg border border-white/15 hover:border-white/40 text-zinc-200 font-bold text-xs uppercase tracking-widest py-3 px-4 transition-colors cursor-pointer"
-              >
-                Size Chart & Fit Guide
               </button>
             </div>
           </div>

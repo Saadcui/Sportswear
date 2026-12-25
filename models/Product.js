@@ -1,13 +1,5 @@
 import mongoose from 'mongoose';
 
-const ColorSwatchSchema = new mongoose.Schema(
-  {
-    name: { type: String, required: true, trim: true },
-    hex: { type: String, required: true, trim: true },
-  },
-  { _id: false }
-);
-
 const ProductImageSchema = new mongoose.Schema(
   {
     url: { type: String, required: true, trim: true },
@@ -21,8 +13,6 @@ const ProductSchema = new mongoose.Schema(
     title: { type: String, required: true, trim: true },
     category: { type: String, required: true, trim: true, index: true },
     price: { type: Number, required: true, min: 0, default: 0 },
-    sizes: { type: [String], default: [] },
-    colors: { type: [ColorSwatchSchema], default: [] },
     description: { type: String, default: '', trim: true },
     fabricSpecs: { type: String, default: '', trim: true },
     images: { type: [ProductImageSchema], default: [] },

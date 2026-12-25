@@ -13,8 +13,6 @@ import {
 } from 'lucide-react';
 import {
   CATEGORY_NAMES,
-  AVAILABLE_SIZES,
-  DEFAULT_COLOR_SWATCHES,
 } from '@/lib/constants';
 import { useApp } from './AppProvider';
 
@@ -25,13 +23,6 @@ export default function AdminProductForm({ onCreated, onCancel }) {
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState(CATEGORY_NAMES[0]);
   const [price, setPrice] = useState('');
-  const [sizes, setSizes] = useState(['S', 'M', 'L', 'XL']);
-  const [colors, setColors] = useState([
-    { name: 'Jet Black', hex: '#0D0D0F' },
-    { name: 'Athletic Red', hex: '#E63946' },
-  ]);
-  const [customColorName, setCustomColorName] = useState('');
-  const [customColorHex, setCustomColorHex] = useState('#1E3A8A');
   const [description, setDescription] = useState('');
   const [fabricSpecs, setFabricSpecs] = useState('');
   const [featured, setFeatured] = useState(false);
@@ -41,39 +32,6 @@ export default function AdminProductForm({ onCreated, onCancel }) {
   const [dragOver, setDragOver] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
-
-  const toggleSize = (sz) => {
-    setSizes((prev) =>
-      prev.includes(sz) ? prev.filter((item) => item !== sz) : [...prev, sz]
-    );
-  };
-
-  const toggleDefaultSwatch = (swatch) => {
-    setColors((prev) => {
-      const exists = prev.some(
-        (c) => c.name.toLowerCase() === swatch.name.toLowerCase()
-      );
-      if (exists) {
-        return prev.filter((c) => c.name.toLowerCase() !== swatch.name.toLowerCase());
-      }
-      return [...prev, swatch];
-    });
-  };
-
-  const addCustomColor = () => {
-    const name = customColorName.trim();
-    if (!name) return;
-    if (colors.some((c) => c.name.toLowerCase() === name.toLowerCase())) {
-      setCustomColorName('');
-      return;
-    }
-    setColors((prev) => [...prev, { name, hex: customColorHex }]);
-    setCustomColorName('');
-  };
-
-  const removeColor = (name) => {
-    setColors((prev) => prev.filter((c) => c.name !== name));
-  };
 
   const handleFilesUpload = async (fileList) => {
     const files = Array.from(fileList || []).filter((f) =>
@@ -142,8 +100,6 @@ export default function AdminProductForm({ onCreated, onCancel }) {
           title: title.trim(),
           category,
           price: Number(price) || 0,
-          sizes,
-          colors,
           description: description.trim(),
           fabricSpecs: fabricSpecs.trim(),
           images,
@@ -239,123 +195,6 @@ export default function AdminProductForm({ onCreated, onCancel }) {
             Highlight as Featured Product
           </span>
         </label>
-      </div>
-
-      {/* Multi-Select Sizes */}
-      <div>
-        <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">
-          Available Sizes
-        </label>
-        <div className="flex flex-wrap gap-2">
-          {AVAILABLE_SIZES.map((sz) => {
-            const active = sizes.includes(sz);
-            return (
-              <button
-                key={sz}
-                type="button"
-                onClick={() => toggleSize(sz)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-bold uppercase border transition-all cursor-pointer ${
-                  active
-                    ? 'bg-[#0D0D0F] text-white border-[#0D0D0F]'
-                    : 'bg-white text-zinc-700 border-zinc-300 hover:border-[#0D0D0F]'
-                }`}
-              >
-                {sz}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Color Swatches */}
-      <div className="space-y-3">
-        <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700">
-          Color Swatches
-        </label>
-        <div className="flex flex-wrap gap-2">
-          {DEFAULT_COLOR_SWATCHES.map((swatch) => {
-            const selected = colors.some(
-              (c) => c.name.toLowerCase() === swatch.name.toLowerCase()
-            );
-            return (
-              <button
-                key={swatch.name}
-                type="button"
-                onClick={() => toggleDefaultSwatch(swatch)}
-                className={`inline-flex items-center gap-1.5 rounded-full pl-2 pr-3 py-1.5 text-xs font-semibold border transition-all cursor-pointer ${
-                  selected
-                    ? 'border-[#E63946] bg-[#E63946]/10 text-[#0D0D0F]'
-                    : 'border-zinc-300 bg-white text-zinc-600 hover:border-[#0D0D0F]'
-                }`}
-              >
-                <span
-                  className="w-3.5 h-3.5 rounded-full border border-zinc-300 flex items-center justify-center"
-                  style={{ backgroundColor: swatch.hex }}
-                >
-                  {selected && (
-                    <Check
-                      className={`w-2.5 h-2.5 ${
-                        swatch.hex.toLowerCase() === '#ffffff'
-                          ? 'text-[#0D0D0F]'
-                          : 'text-white'
-                      }`}
-                    />
-                  )}
-                </span>
-                {swatch.name}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Custom Color Adder */}
-        <div className="flex flex-wrap items-center gap-2">
-          <input
-            type="color"
-            value={customColorHex}
-            onChange={(e) => setCustomColorHex(e.target.value)}
-            aria-label="Custom color hex"
-            className="w-10 h-10 rounded-lg border border-zinc-300 cursor-pointer bg-white p-0.5"
-          />
-          <input
-            type="text"
-            value={customColorName}
-            onChange={(e) => setCustomColorName(e.target.value)}
-            placeholder="Add custom color name (e.g. Electric Teal)"
-            className="flex-1 min-w-[200px] rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#E63946]"
-          />
-          <button
-            type="button"
-            onClick={addCustomColor}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#0D0D0F] text-white text-xs font-bold uppercase px-4 py-2.5 cursor-pointer"
-          >
-            <Plus className="w-3.5 h-3.5" /> Add
-          </button>
-        </div>
-
-        {colors.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {colors.map((c) => (
-              <span
-                key={c.name}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#F4F4F5] px-2.5 py-1 text-xs font-semibold text-zinc-800"
-              >
-                <span
-                  className="w-2.5 h-2.5 rounded-full border border-zinc-300"
-                  style={{ backgroundColor: c.hex }}
-                />
-                {c.name}
-                <button
-                  type="button"
-                  onClick={() => removeColor(c.name)}
-                  className="text-zinc-400 hover:text-[#E63946]"
-                >
-                  <X className="w-3 h-3" />
-                </button>
-              </span>
-            ))}
-          </div>
-        )}
       </div>
 
       {/* Description & Fabric Specs */}

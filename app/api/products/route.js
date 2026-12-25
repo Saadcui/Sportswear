@@ -78,16 +78,6 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Price must be a valid non-negative number.' }, { status: 400 });
     }
 
-    const sizes = Array.isArray(body?.sizes) && body.sizes.length > 0
-      ? body.sizes.map((s) => String(s).trim()).filter(Boolean)
-      : ['M', 'L', 'XL'];
-
-    const colors = Array.isArray(body?.colors)
-      ? body.colors
-          .filter((c) => c && c.name && c.hex)
-          .map((c) => ({ name: String(c.name).trim(), hex: String(c.hex).trim() }))
-      : [];
-
     const images = Array.isArray(body?.images)
       ? body.images
           .filter((img) => img && img.url)
@@ -108,8 +98,6 @@ export async function POST(request) {
       title,
       category,
       price,
-      sizes,
-      colors,
       description: body?.description || '',
       fabricSpecs: body?.fabricSpecs || '',
       images,

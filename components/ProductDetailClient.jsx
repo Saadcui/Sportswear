@@ -6,61 +6,42 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
   ChevronRight,
-  Ruler,
   FileText,
   MessageCircle,
   ShieldCheck,
   Layers,
   Truck,
-  Check,
 } from 'lucide-react';
 import { useApp } from './AppProvider';
 import ProductCard from './ProductCard';
 import {
   formatPrice,
   buildWhatsAppUrl,
-  getDefaultFitTabForCategory,
   COMPANY_INFO,
 } from '@/lib/constants';
 
 export default function ProductDetailClient({ product, relatedProducts = [] }) {
-  const { openQuoteModal, openSizeChart } = useApp();
+  const { openQuoteModal } = useApp();
 
   const images =
     Array.isArray(product.images) && product.images.length > 0
       ? product.images
       : [{ url: '/images/sport-soccer.jpg', public_id: 'fallback' }];
 
-  const sizes =
-    Array.isArray(product.sizes) && product.sizes.length > 0
-      ? product.sizes
-      : ['M', 'L', 'XL'];
-
-  const colors = Array.isArray(product.colors) ? product.colors : [];
-
   const [activeImageIdx, setActiveImageIdx] = useState(0);
-  const [selectedSize, setSelectedSize] = useState(sizes[0]);
-  const [selectedColorIdx, setSelectedColorIdx] = useState(0);
 
-  const selectedColor = colors[selectedColorIdx] || null;
   const activeImage = images[activeImageIdx] || images[0];
 
   const handleOpenQuote = () => {
-    const prefParts = [];
-    if (selectedSize) prefParts.push(`Size: ${selectedSize}`);
-    if (selectedColor) prefParts.push(`Color: ${selectedColor.name}`);
     openQuoteModal({
       category: product.category,
       productTitle: product.title,
-      preferences: prefParts.join(', '),
     });
   };
 
   const whatsappInquiryUrl = buildWhatsAppUrl(
-    `Hi ${COMPANY_INFO.name}! I'm interested in:\n• Product: ${product.title}\n• Category: ${product.category}\n• Selected Size: ${selectedSize}\n${selectedColor ? `• Selected Color: ${selectedColor.name}\n` : ''}• Unit Price: ${formatPrice(product.price)}\n\nCould you share customization options and bulk pricing?`
+    `Hi ${COMPANY_INFO.name}! I'm interested in:\n• Product: ${product.title}\n• Category: ${product.category}\n• Unit Price: ${formatPrice(product.price)}\n\nCould you share customization options and bulk pricing?`
   );
-
-  const defaultFitTab = getDefaultFitTabForCategory(product.category);
 
   return (
     <div className="min-h-screen bg-white pt-24 pb-24 md:pb-16">
@@ -161,95 +142,11 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               </p>
             )}
 
-            {/* Color Selector */}
-            {colors.length > 0 && (
-              <div className="space-y-2.5 pt-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#0D0D0F]">
-                    Color:{' '}
-                    <span className="text-zinc-500 font-semibold">
-                      {selectedColor?.name}
-                    </span>
-                  </span>
-                  <span className="text-[11px] text-zinc-500">
-                    Custom Pantone matching available
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                  {colors.map((swatch, idx) => {
-                    const isSelected = idx === selectedColorIdx;
-                    return (
-                      <button
-                        key={`${swatch.name}-${idx}`}
-                        type="button"
-                        onClick={() => setSelectedColorIdx(idx)}
-                        className={`inline-flex items-center gap-2 rounded-full pl-2 pr-3.5 py-1.5 border text-xs font-semibold transition-all cursor-pointer ${
-                          isSelected
-                            ? 'border-[#0D0D0F] bg-[#0D0D0F] text-white'
-                            : 'border-zinc-300 bg-white text-zinc-700 hover:border-[#0D0D0F]'
-                        }`}
-                      >
-                        <span
-                          className="w-4 h-4 rounded-full border border-zinc-300 flex items-center justify-center"
-                          style={{ backgroundColor: swatch.hex }}
-                        >
-                          {isSelected && (
-                            <Check
-                              className={`w-2.5 h-2.5 ${
-                                swatch.hex.toLowerCase() === '#ffffff'
-                                  ? 'text-[#0D0D0F]'
-                                  : 'text-white'
-                              }`}
-                            />
-                          )}
-                        </span>
-                        {swatch.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* Size Selector + Fit Guide */}
-            <div className="space-y-2.5 pt-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0D0D0F]">
-                  Select Size:{' '}
-                  <span className="text-[#E63946]">{selectedSize}</span>
-                </span>
-                <button
-                  type="button"
-                  onClick={() => openSizeChart(defaultFitTab)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0D0D0F] hover:text-[#E63946] underline underline-offset-4 transition-colors cursor-pointer"
-                >
-                  <Ruler className="w-3.5 h-3.5" />
-                  Size Chart & Fit Guide
-                </button>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {sizes.map((sz) => {
-                  const active = selectedSize === sz;
-                  return (
-                    <button
-                      key={sz}
-                      type="button"
-                      onClick={() => setSelectedSize(sz)}
-                      className={`min-w-[56px] px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer ${
-                        active
-                          ? 'bg-[#0D0D0F] text-white border-[#0D0D0F] shadow-md'
-                          : 'bg-white text-[#0D0D0F] border-zinc-300 hover:border-[#0D0D0F]'
-                      }`}
-                    >
-                      {sz}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             {/* Action Buttons */}
             <div className="space-y-3 pt-4">
+              <p className="text-xs text-zinc-500">
+                Share your preferred sizes, colors, and custom details in the quote request.
+              </p>
               <button
                 type="button"
                 onClick={handleOpenQuote}
