@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 import AdminProductForm from './AdminProductForm';
 import { useApp } from './AppProvider';
-import { CATEGORY_NAMES } from '@/lib/constants';
+import { CATEGORY_NAMES, SITE_IMAGES } from '@/lib/constants';
 
 const QUOTE_STATUSES = ['New', 'Contacted', 'Quoted', 'Closed'];
 
@@ -413,8 +413,8 @@ export default function AdminDashboardClient({
                             <div className="flex items-center gap-3.5">
                               <div className="relative w-12 h-14 rounded-lg overflow-hidden bg-zinc-900 shrink-0 border border-zinc-200">
                                 <Image
-                                  src={product.images?.[0]?.url || '/images/sport-soccer.jpg'}
-                                  alt={product.title}
+                                  src={product.images?.[0]?.url || SITE_IMAGES.products.soccer}
+                                  alt={`${product.title} product image`}
                                   fill
                                   sizes="48px"
                                   className="object-cover"

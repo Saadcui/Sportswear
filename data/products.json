@@ -29,7 +29,7 @@
     "fabricSpecs": "160 GSM AeroDry Interlock Polyester · 4-Way Stretch · Laser-Cut Underarm Vents · Moisture-Wicking Anti-Odor Finish",
     "images": [
       {
-        "url": "/images/sport-soccer.jpg",
+        "url": "https://res.cloudinary.com/jwpxavsw/image/upload/v1798212238/fitera-site/product-soccer-kit.jpg",
         "public_id": "seed/sport-soccer"
       }
     ],
@@ -67,7 +67,7 @@
     "fabricSpecs": "190 GSM Pro-Mesh Breathable Knit · Reinforced Double-Needle Hem · Fade-Proof Sublimation",
     "images": [
       {
-        "url": "/images/sport-basketball.jpg",
+        "url": "https://res.cloudinary.com/jwpxavsw/image/upload/v1798212236/fitera-site/product-basketball-uniform.jpg",
         "public_id": "seed/sport-basketball"
       }
     ],
@@ -105,7 +105,7 @@
     "fabricSpecs": "280 GSM Heavyweight Spandex/Nylon Dazzle · Bar-Tack Reinforced Stress Points · Pro-Cut Pad Volume",
     "images": [
       {
-        "url": "/images/sport-football.jpg",
+        "url": "https://res.cloudinary.com/jwpxavsw/image/upload/v1798212237/fitera-site/product-football-jersey.jpg",
         "public_id": "seed/sport-football"
       }
     ],
@@ -143,7 +143,7 @@
     "fabricSpecs": "240 GSM Air-Knit Polyester · Double-Reinforced Elbows · Optional Fight Strap · Full Pad Fit",
     "images": [
       {
-        "url": "/images/sport-football.jpg",
+        "url": "https://res.cloudinary.com/jwpxavsw/image/upload/v1798212223/fitera-site/category-ice-hockey.jpg",
         "public_id": "seed/sport-hockey"
       }
     ],
@@ -181,7 +181,7 @@
     "fabricSpecs": "270 GSM Tear-Resistant Ripstop Poly-Elastane · Silicone Tack Print · Flatlock Reinforced Seams",
     "images": [
       {
-        "url": "/images/hero-athlete.jpg",
+        "url": "https://res.cloudinary.com/jwpxavsw/image/upload/v1798212224/fitera-site/category-rugby.jpg",
         "public_id": "seed/sport-rugby"
       }
     ],
@@ -220,7 +220,7 @@
     "fabricSpecs": "220 GSM Double-Knit Stretch Polyester · Stain-Release Finish · Braid Trim Options",
     "images": [
       {
-        "url": "/images/custom-orders-banner.jpg",
+        "url": "https://res.cloudinary.com/jwpxavsw/image/upload/v1798212221/fitera-site/category-baseball.jpg",
         "public_id": "seed/sport-baseball"
       }
     ],
@@ -258,7 +258,7 @@
     "fabricSpecs": "155 GSM Micro-Honeycomb Dry-Fit · Chafe-Free Raglan Seams · High-Stretch Spandex Blend",
     "images": [
       {
-        "url": "/images/sport-basketball.jpg",
+        "url": "https://res.cloudinary.com/jwpxavsw/image/upload/v1798212226/fitera-site/category-volleyball.jpg",
         "public_id": "seed/sport-volleyball"
       }
     ],
@@ -297,7 +297,7 @@
     "fabricSpecs": "340 GSM Brushed Cotton/Poly Fleece · Anti-Pill Finish · Heavy-Duty Ribbed Cuffs & Hem",
     "images": [
       {
-        "url": "/images/gear-jackets.jpg",
+        "url": "https://res.cloudinary.com/jwpxavsw/image/upload/v1798212234/fitera-site/gear-team-hoodies.jpg",
         "public_id": "seed/gear-hoodies"
       }
     ],
@@ -336,7 +336,7 @@
     "fabricSpecs": "230 GSM 4-Way Stretch Tricot/Woven · Concealed Zip Pockets · Ankle Zippers · Mesh Lining",
     "images": [
       {
-        "url": "/images/gear-tracksuit.jpg",
+        "url": "https://res.cloudinary.com/jwpxavsw/image/upload/v1798212232/fitera-site/gear-custom-tracksuits.jpg",
         "public_id": "seed/gear-tracksuit"
       }
     ],
@@ -374,7 +374,7 @@
     "fabricSpecs": "DWR Water-Repellent Ripstop Shell · Micro-Fleece Lining · Adjustable Storm Hood · YKK Zippers",
     "images": [
       {
-        "url": "/images/gear-jackets.jpg",
+        "url": "https://res.cloudinary.com/jwpxavsw/image/upload/v1798212232/fitera-site/gear-custom-jackets.jpg",
         "public_id": "seed/gear-jackets"
       }
     ],
@@ -403,7 +403,7 @@
     "fabricSpecs": "900D Coated Ballistic Polyester · Water-Resistant Base · Metal Hardware · 65L Capacity",
     "images": [
       {
-        "url": "/images/custom-orders-banner.jpg",
+        "url": "https://res.cloudinary.com/jwpxavsw/image/upload/v1798212227/fitera-site/gear-team-bag.jpg",
         "public_id": "seed/gear-bags"
       }
     ],

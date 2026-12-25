@@ -22,6 +22,7 @@ import {
   TEAM_SPORTS,
   APPAREL_AND_GEAR,
   COMPANY_INFO,
+  SITE_IMAGES,
   buildWhatsAppUrl,
 } from '@/lib/constants';
 import { useApp } from './AppProvider';
@@ -51,16 +52,16 @@ const TRUST_ITEMS = [
 
 const HOME_BANNERS = [
   {
-    image: '/images/banner.jpeg',
-    alt: 'Custom Fitera team jerseys',
+    image: SITE_IMAGES.homeBanners.jerseys,
+    alt: 'Custom Fitera team jerseys with coordinated team colors',
   },
   {
-    image: '/images/banner1.jpeg',
-    alt: 'Fitera athletes wearing custom teamwear',
+    image: SITE_IMAGES.homeBanners.training,
+    alt: 'Athletes training in custom Fitera teamwear',
   },
   {
-    image: '/images/banner2.jpeg',
-    alt: 'Fitera team training in custom sportswear',
+    image: SITE_IMAGES.homeBanners.tracksuits,
+    alt: 'Team wearing matching custom Fitera tracksuits',
   },
 ];
 
@@ -236,7 +237,7 @@ export default function HomeClient({ products = [] }) {
                 >
                   <Image
                     src={sport.image}
-                    alt={`${sport.name} teamwear`}
+                    alt={`${sport.name} custom team jerseys and uniforms by Fitera Sports`}
                     fill
                     sizes={index === 0 ? '(max-width: 1024px) 100vw, 50vw' : '(max-width: 640px) 100vw, 25vw'}
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-90 group-hover:opacity-100"
@@ -291,7 +292,7 @@ export default function HomeClient({ products = [] }) {
                 >
                   <Image
                     src={item.image}
-                    alt={item.name}
+                    alt={`${item.name} custom sportswear and team gear by Fitera Sports`}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-90"
@@ -320,7 +321,7 @@ export default function HomeClient({ products = [] }) {
       {/* 5. Custom Team Orders Dark-Mode Banner */}
       <section className="relative bg-[#0D0D0F] text-white overflow-hidden py-24 lg:py-28">
         <Image
-          src="/images/custom-orders-banner.jpg"
+          src={SITE_IMAGES.customOrders}
           alt="Custom team jerseys and tracksuits showroom"
           fill
           sizes="100vw"
@@ -482,8 +483,8 @@ export default function HomeClient({ products = [] }) {
               <div className="grid grid-cols-2 gap-4">
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#0D0D0F]">
                   <Image
-                    src="/images/sport-football.jpg"
-                    alt="American football padded jersey detail"
+                    src={SITE_IMAGES.products.football}
+                    alt="Custom American football padded jersey by Fitera Sports"
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
@@ -491,8 +492,8 @@ export default function HomeClient({ products = [] }) {
                 </div>
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#0D0D0F] mt-8">
                   <Image
-                    src="/images/gear-tracksuit.jpg"
-                    alt="Velocity woven squad tracksuit"
+                    src={SITE_IMAGES.gear.tracksuit}
+                    alt="Custom team tracksuit by Fitera Sports"
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"

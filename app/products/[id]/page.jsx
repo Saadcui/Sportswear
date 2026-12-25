@@ -10,9 +10,40 @@ export async function generateMetadata({ params }) {
   if (!product) {
     return { title: 'Product Not Found — Fitera Sports' };
   }
+  const description =
+    product.description ||
+    `Custom ${product.category} teamwear and sports uniforms by Fitera Sports.`;
+  const image = product.images?.[0]?.url;
+  const title = `${product.title} | Fitera Sports`;
+
   return {
-    title: `${product.title} — Fitera Sports`,
-    description: product.description || `Custom ${product.category} teamwear by Fitera Sports.`,
+    title,
+    description,
+    keywords: [
+      `custom ${product.category.toLowerCase()} uniforms`,
+      `${product.category.toLowerCase()} teamwear`,
+      product.title,
+      'Fitera Sports',
+    ],
+    alternates: {
+      canonical: `/products/${product.id}`,
+    },
+    openGraph: {
+      type: 'website',
+      siteName: 'Fitera Sports',
+      title,
+      description,
+      url: `/products/${product.id}`,
+      images: image
+        ? [{ url: image, alt: `${product.title} custom ${product.category} teamwear` }]
+        : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: image ? [image] : undefined,
+    },
   };
 }
 

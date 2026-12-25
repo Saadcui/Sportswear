@@ -2,13 +2,33 @@ import { Suspense } from 'react';
 import CatalogClient from '@/components/CatalogClient';
 import { ProductCardSkeleton } from '@/components/MotionWrappers';
 import { getProducts } from '@/lib/products';
+import { SITE_IMAGES } from '@/lib/constants';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Catalog — Fitera Sports Custom Teamwear & Gear',
+  title: 'Custom Team Jerseys & Sports Uniforms | Fitera Sports Catalog',
   description:
-    'Browse customizable sportswear across Volleyball, Basketball, Baseball, American Football, Rugby, Ice Hockey, Soccer, Hoodies, Bags, Jackets, and Tracksuit.',
+    'Shop custom team jerseys, sports uniforms, hoodies, jackets and tracksuits. Explore made-to-order soccer, basketball, volleyball, baseball and more teamwear.',
+  alternates: {
+    canonical: '/products',
+  },
+  openGraph: {
+    type: 'website',
+    siteName: 'Fitera Sports',
+    title: 'Custom Team Jerseys & Sports Uniforms | Fitera Sports Catalog',
+    description:
+      'Explore made-to-order jerseys, sports uniforms and teamwear for clubs across 11 sports and gear categories.',
+    url: '/products',
+    images: [
+      {
+        url: SITE_IMAGES.homeBanners.jerseys,
+        width: 1344,
+        height: 756,
+        alt: 'Custom Fitera team jerseys and sportswear collection',
+      },
+    ],
+  },
 };
 
 function CatalogFallback() {

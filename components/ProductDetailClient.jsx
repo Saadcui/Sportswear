@@ -17,6 +17,7 @@ import ProductCard from './ProductCard';
 import {
   buildWhatsAppUrl,
   COMPANY_INFO,
+  SITE_IMAGES,
 } from '@/lib/constants';
 
 export default function ProductDetailClient({ product, relatedProducts = [] }) {
@@ -25,7 +26,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
   const images =
     Array.isArray(product.images) && product.images.length > 0
       ? product.images
-      : [{ url: '/images/sport-soccer.jpg', public_id: 'fallback' }];
+      : [{ url: SITE_IMAGES.products.soccer, public_id: 'fallback' }];
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
 
@@ -79,7 +80,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               >
                 <Image
                   src={activeImage.url}
-                  alt={product.title}
+                  alt={`${product.title} custom ${product.category} teamwear`}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -105,7 +106,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   >
                     <Image
                       src={img.url}
-                      alt={`${product.title} view ${idx + 1}`}
+                      alt={`${product.title} ${product.category} teamwear detail view ${idx + 1}`}
                       fill
                       sizes="100px"
                       className="object-cover"

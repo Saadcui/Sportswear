@@ -5,12 +5,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Eye, FileText } from 'lucide-react';
+import { SITE_IMAGES } from '@/lib/constants';
 import { useApp } from './AppProvider';
 
 export default function ProductCard({ product }) {
   const { openQuoteModal } = useApp();
 
-  const imageUrl = product.images?.[0]?.url || '/images/sport-basketball.jpg';
+  const imageUrl = product.images?.[0]?.url || SITE_IMAGES.products.basketball;
 
   const handleQuickQuote = (e) => {
     e.preventDefault();
@@ -34,7 +35,7 @@ export default function ProductCard({ product }) {
       <Link href={`/products/${product.id}`} className="relative aspect-[3/4] bg-[#16161A] overflow-hidden block">
         <Image
           src={imageUrl}
-          alt={product.title}
+          alt={`${product.title} custom ${product.category} teamwear`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"

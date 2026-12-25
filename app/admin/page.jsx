@@ -8,6 +8,10 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'Admin Dashboard — Fitera Sports',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default async function AdminPage() {

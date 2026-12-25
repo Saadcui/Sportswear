@@ -13,7 +13,12 @@ import {
   ArrowRight,
   FileText,
 } from 'lucide-react';
-import { TEAM_SPORTS, APPAREL_MEGA_MENU, COMPANY_INFO } from '@/lib/constants';
+import {
+  TEAM_SPORTS,
+  APPAREL_MEGA_MENU,
+  COMPANY_INFO,
+  SITE_IMAGES,
+} from '@/lib/constants';
 import { useApp } from './AppProvider';
 
 export default function Navbar() {
@@ -88,8 +93,8 @@ export default function Navbar() {
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
             <Image
-              src="/images/logo.png"
-              alt="Fitera Sports logo"
+              src={SITE_IMAGES.logo}
+              alt="Fitera Sports custom teamwear logo"
               width={40}
               height={40}
               priority
@@ -289,7 +294,7 @@ export default function Navbar() {
                           <div className="relative w-12 h-14 rounded-lg overflow-hidden shrink-0 bg-zinc-800">
                             <Image
                               src={sport.image}
-                              alt={sport.name}
+                              alt={`${sport.name} custom team jerseys and uniforms`}
                               fill
                               sizes="48px"
                               className="object-cover group-hover:scale-110 transition-transform duration-300"
@@ -343,7 +348,7 @@ export default function Navbar() {
                     >
                       <Image
                         src={item.image}
-                        alt={item.name}
+                        alt={`${item.name} custom teamwear by Fitera Sports`}
                         fill
                         sizes="300px"
                         className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-85 group-hover:opacity-100"

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, FileText, ChevronDown } from 'lucide-react';
 import { useApp } from './AppProvider';
+import { SITE_IMAGES } from '@/lib/constants';
 
 export default function Hero() {
   const { openQuoteModal } = useApp();
@@ -30,7 +31,7 @@ export default function Hero() {
         className="absolute inset-0 will-change-transform"
       >
         <Image
-          src="/images/hero-athlete.jpg"
+          src={SITE_IMAGES.hero}
           alt="Athlete sprinting in Fitera custom sportswear"
           fill
           priority
