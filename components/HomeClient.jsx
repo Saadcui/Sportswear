@@ -122,12 +122,12 @@ export default function HomeClient({ products = [] }) {
             {TEAM_SPORTS.map((sport, index) => (
               <StaggerItem
                 key={sport.slug}
-                className={index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}
+                className={`min-w-0 ${index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}`}
               >
                 <Link
                   href={`/products?category=${encodeURIComponent(sport.slug)}`}
-                  className={`group relative block rounded-2xl overflow-hidden bg-[#0D0D0F] border border-zinc-200 hover:border-[#E63946] transition-all duration-300 ${
-                    index === 0 ? 'aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-full min-h-[300px]' : 'aspect-[3/4]'
+                  className={`group relative block w-full min-w-0 rounded-2xl overflow-hidden bg-[#0D0D0F] border border-zinc-200 hover:border-[#E63946] transition-all duration-300 ${
+                    index === 0 ? 'aspect-[3/4] sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[300px]' : 'aspect-[3/4]'
                   }`}
                 >
                   <Image
@@ -147,8 +147,8 @@ export default function HomeClient({ products = [] }) {
                     <p className="text-[11px] font-bold uppercase tracking-widest text-[#E63946]">
                       {sport.fitProfile}
                     </p>
-                    <h3 className="font-heading text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight leading-none mt-1 flex items-center justify-between">
-                      {sport.name}
+                    <h3 className="font-heading text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight leading-none mt-1 flex min-w-0 items-center justify-between">
+                      <span className="min-w-0 break-words">{sport.name}</span>
                       <span className="w-9 h-9 rounded-full bg-white/15 group-hover:bg-[#E63946] flex items-center justify-center transition-colors shrink-0 ml-2">
                         <ArrowRight className="w-4 h-4 text-white transform group-hover:translate-x-0.5 transition-transform" />
                       </span>
