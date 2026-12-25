@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   ChevronLeft,
@@ -69,17 +69,14 @@ export default function HomeClient({ products = [] }) {
   const { openQuoteModal } = useApp();
   const [featuredTab, setFeaturedTab] = useState('All');
   const [activeBanner, setActiveBanner] = useState(0);
-  const [bannerPaused, setBannerPaused] = useState(false);
 
   useEffect(() => {
-    if (bannerPaused) return undefined;
-
     const timer = window.setInterval(() => {
       setActiveBanner((current) => (current + 1) % HOME_BANNERS.length);
-    }, 5000);
+    }, 3000);
 
     return () => window.clearInterval(timer);
-  }, [bannerPaused]);
+  }, []);
 
   const showPreviousBanner = () => {
     setActiveBanner((current) =>
@@ -137,32 +134,29 @@ export default function HomeClient({ products = [] }) {
       </section>
 
       {/* 3. Featured Banner Carousel */}
-      <section
-        className="bg-[#F4F4F5] py-6 sm:py-8"
-        onMouseEnter={() => setBannerPaused(true)}
-        onMouseLeave={() => setBannerPaused(false)}
-      >
+      <section className="bg-[#F4F4F5] py-6 sm:py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative h-[220px] sm:h-[300px] lg:h-[390px] rounded-2xl overflow-hidden bg-[#0D0D0F] border border-zinc-200 shadow-sm">
-            <AnimatePresence mode="wait">
+            {HOME_BANNERS.map((banner, index) => (
               <motion.div
-                key={HOME_BANNERS[activeBanner].image}
-                initial={{ opacity: 0, scale: 1.02 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                key={banner.image}
+                initial={false}
+                animate={{ opacity: activeBanner === index ? 1 : 0 }}
+                transition={{ duration: 0.8, ease: 'easeInOut' }}
+                aria-hidden={activeBanner !== index}
                 className="absolute inset-0"
               >
                 <Image
-                  src={HOME_BANNERS[activeBanner].image}
-                  alt={HOME_BANNERS[activeBanner].alt}
+                  src={banner.image}
+                  alt={activeBanner === index ? banner.alt : ''}
                   fill
-                  priority={activeBanner === 0}
+                  priority={index === 0}
+                  loading={index === 0 ? undefined : 'eager'}
                   sizes="(max-width: 1280px) 100vw, 1280px"
                   className="object-cover"
                 />
               </motion.div>
-            </AnimatePresence>
+            ))}
             <div className="absolute inset-0 bg-gradient-to-r from-[#0D0D0F]/55 via-transparent to-[#0D0D0F]/20" />
 
             <button
