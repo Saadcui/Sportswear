@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Eye, FileText } from 'lucide-react';
-import { formatPrice } from '@/lib/constants';
 import { useApp } from './AppProvider';
 
 export default function ProductCard({ product }) {
@@ -76,25 +75,13 @@ export default function ProductCard({ product }) {
       </Link>
 
       {/* Details */}
-      <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+      <div className="p-4 flex flex-col flex-1 gap-3">
         <div>
           <Link href={`/products/${product.id}`}>
             <h3 className="font-heading text-xl font-extrabold uppercase tracking-tight text-[#0D0D0F] group-hover:text-[#E63946] transition-colors leading-tight line-clamp-2">
               {product.title}
             </h3>
           </Link>
-        </div>
-
-        <div className="flex items-center justify-between pt-2 border-t border-zinc-100">
-          <div>
-            <span className="font-heading text-2xl font-extrabold text-[#0D0D0F] leading-none">
-              {formatPrice(product.price)}
-            </span>
-            <span className="text-[10px] font-semibold text-zinc-400 ml-1 uppercase">
-              / Unit
-            </span>
-          </div>
-
         </div>
       </div>
     </motion.article>
