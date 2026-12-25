@@ -57,10 +57,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 px-4 py-1.5 mb-6"
+            className="flex w-fit max-w-[18rem] items-start gap-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 px-2.5 py-1 mb-4 sm:max-w-none sm:items-center sm:gap-2 sm:px-4 sm:py-1.5 sm:mb-6"
           >
-            <span className="w-2 h-2 rounded-full bg-[#E63946] animate-pulse" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-200">
+            <span className="mt-1 w-1.5 h-1.5 shrink-0 rounded-full bg-[#E63946] animate-pulse sm:mt-0 sm:w-2 sm:h-2" />
+            <span className="min-w-0 text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.2em] leading-snug text-zinc-200">
               Pro-Grade Custom Teamwear · Global Export
             </span>
           </motion.div>
@@ -69,7 +69,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="font-heading text-6xl sm:text-7xl lg:text-[6.25rem] font-extrabold uppercase leading-[0.88] tracking-tight"
+            className="font-heading text-5xl sm:text-7xl lg:text-[6.25rem] font-extrabold uppercase leading-[0.88] tracking-tight"
           >
             Built For <span className="text-[#E63946]">Victory.</span>
             <br />
