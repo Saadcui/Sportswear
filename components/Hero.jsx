@@ -81,7 +81,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="mt-6 text-base sm:text-lg text-zinc-300 max-w-xl leading-relaxed"
           >
-            Precision-engineered sublimated jerseys, padded pro-cut uniforms, and athletic off-field gear for 7 major team sports. Low MOQs, rapid mockups, and factory-direct bulk pricing.
+            Custom jerseys, padded uniforms, tracksuits, and training gear for 7 major team sports. Choose your colors, add club crests and player details, and outfit your team for match day and training.
           </motion.p>
 
           <motion.div
@@ -126,7 +126,7 @@ export default function Hero() {
                 100%
               </p>
               <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mt-1">
-                Sublimated Custom
+                Custom Sportswear
               </p>
             </div>
             <div>

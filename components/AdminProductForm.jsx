@@ -22,7 +22,6 @@ export default function AdminProductForm({ onCreated, onCancel }) {
 
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState(CATEGORY_NAMES[0]);
-  const [price, setPrice] = useState('');
   const [description, setDescription] = useState('');
   const [fabricSpecs, setFabricSpecs] = useState('');
   const [featured, setFeatured] = useState(false);
@@ -99,7 +98,6 @@ export default function AdminProductForm({ onCreated, onCancel }) {
         body: JSON.stringify({
           title: title.trim(),
           category,
-          price: Number(price) || 0,
           description: description.trim(),
           fabricSpecs: fabricSpecs.trim(),
           images,
@@ -165,25 +163,9 @@ export default function AdminProductForm({ onCreated, onCancel }) {
         </div>
       </div>
 
-      {/* Price & Featured */}
-      <div className="grid sm:grid-cols-2 gap-4 items-end">
-        <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">
-            Unit Price (USD) *
-          </label>
-          <input
-            type="number"
-            min="0"
-            step="0.01"
-            required
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-            placeholder="45.00"
-            className="w-full rounded-lg border border-zinc-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#E63946]"
-          />
-        </div>
-
-        <label className="flex items-center gap-3 rounded-lg border border-zinc-300 px-4 py-2.5 cursor-pointer hover:bg-[#F4F4F5] transition-colors">
+      {/* Featured */}
+      <div>
+        <label className="inline-flex items-center gap-3 rounded-lg border border-zinc-300 px-4 py-2.5 cursor-pointer hover:bg-[#F4F4F5] transition-colors">
           <input
             type="checkbox"
             checked={featured}
@@ -207,7 +189,7 @@ export default function AdminProductForm({ onCreated, onCancel }) {
             rows={3}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Describe cut, breathability, sublimation options, and intended sport..."
+            placeholder="Describe the fit, comfort, customization options, and intended sport..."
             className="w-full rounded-lg border border-zinc-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#E63946] resize-none"
           />
         </div>

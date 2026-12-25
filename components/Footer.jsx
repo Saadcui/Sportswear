@@ -40,7 +40,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-sm text-zinc-400 leading-relaxed max-w-sm">
-              Engineered custom teamwear, sublimated match kits, and elite off-field apparel built for clubs, academies, and athletes worldwide.
+              Engineered custom sportswear, match-ready jerseys, and elite off-field apparel for clubs, academies, and athletes worldwide.
             </p>
             <div className="space-y-2.5 pt-1 text-sm">
               <a
@@ -110,7 +110,7 @@ export default function Footer() {
               Custom Team Orders
             </h3>
             <p className="text-sm text-zinc-400 leading-relaxed">
-              Need custom sublimation, player numbers, or bulk squad pricing? Get a tailored quote within 24 hours.
+              Need custom jerseys, player numbers, or club branding? Get a tailored quote within 24 hours.
             </p>
             <div className="flex flex-col gap-2.5">
               <button
