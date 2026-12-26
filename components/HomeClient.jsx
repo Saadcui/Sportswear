@@ -196,8 +196,8 @@ export default function HomeClient({ products = [] }) {
         </div>
       </section>
 
-      {/* 4. Shop by Sport (All 7 Team Sports) */}
-      <section id="shop-by-sport" className="bg-white py-20 lg:py-24">
+      {/* 4. Customized Sportswear (All 7 Team Sports) */}
+      <section id="customized-sportswear" className="bg-white py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <RevealOnScroll className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
@@ -205,7 +205,7 @@ export default function HomeClient({ products = [] }) {
                 7 Core Disciplines
               </span>
               <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-[#0D0D0F] leading-[0.95] mt-2">
-                Shop By Sport
+                Customized Sportswear
               </h2>
             </div>
             <Link
@@ -269,7 +269,7 @@ export default function HomeClient({ products = [] }) {
           <RevealOnScroll className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#E63946]">
-                Apparel & Gear
+                Customized Apparel & Gear
               </span>
               <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-[#0D0D0F] leading-[0.95] mt-2">
                 Off-Field & Training Gear

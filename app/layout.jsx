@@ -4,7 +4,6 @@ import { AppProvider } from '@/components/AppProvider';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import QuoteModal from '@/components/QuoteModal';
-import SizeChartModal from '@/components/SizeChartModal';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { COMPANY_INFO, SITE_IMAGES } from '@/lib/constants';
 
@@ -126,7 +125,6 @@ export default function RootLayout({ children }) {
           <main className="flex-1">{children}</main>
           <Footer />
           <QuoteModal />
-          <SizeChartModal />
           <WhatsAppButton />
         </AppProvider>
       </body>

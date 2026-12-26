@@ -95,7 +95,7 @@ export default function Hero() {
               href="/products"
               className="group inline-flex items-center gap-2.5 rounded-lg bg-[#E63946] hover:bg-[#c92d3a] text-white font-bold text-sm uppercase tracking-wider px-8 py-4 shadow-[0_12px_32px_rgba(230,57,70,0.4)] transition-all"
             >
-              Shop Teamwear
+              Shop Customized Sportswear
               <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
             </Link>
             <button
@@ -127,7 +127,7 @@ export default function Hero() {
                 100%
               </p>
               <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mt-1">
-                Custom Sportswear
+                Customized Sportswear
               </p>
             </div>
             <div>
@@ -144,11 +144,11 @@ export default function Hero() {
 
       {/* Scroll Indicator */}
       <motion.a
-        href="#shop-by-sport"
+        href="#customized-sportswear"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.9 }}
-        aria-label="Scroll to sports"
+        aria-label="Scroll to customized sportswear"
         className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1 text-zinc-400 hover:text-white transition-colors z-10"
       >
         <span className="text-[10px] font-bold uppercase tracking-[0.25em]">Explore</span>

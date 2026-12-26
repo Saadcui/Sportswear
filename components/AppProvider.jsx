@@ -12,11 +12,6 @@ export function AppProvider({ children }) {
     prefill: null,
   });
 
-  const [sizeChartState, setSizeChartState] = useState({
-    isOpen: false,
-    defaultTab: 'regular',
-  });
-
   const [toasts, setToasts] = useState([]);
 
   const showToast = useCallback((message, type = 'success') => {
@@ -39,23 +34,12 @@ export function AppProvider({ children }) {
     setQuoteModalState((prev) => ({ ...prev, isOpen: false }));
   }, []);
 
-  const openSizeChart = useCallback((defaultTab = 'regular') => {
-    setSizeChartState({ isOpen: true, defaultTab });
-  }, []);
-
-  const closeSizeChart = useCallback(() => {
-    setSizeChartState((prev) => ({ ...prev, isOpen: false }));
-  }, []);
-
   return (
     <AppContext.Provider
       value={{
         quoteModalState,
         openQuoteModal,
         closeQuoteModal,
-        sizeChartState,
-        openSizeChart,
-        closeSizeChart,
         showToast,
       }}
     >
