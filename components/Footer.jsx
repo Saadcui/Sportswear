@@ -44,6 +44,13 @@ export default function Footer() {
             </p>
             <div className="space-y-2.5 pt-1 text-sm">
               <a
+                href={`mailto:${COMPANY_INFO.infoEmail}`}
+                className="flex items-center gap-2.5 text-zinc-300 hover:text-[#E63946] transition-colors"
+              >
+                <Mail className="w-4 h-4 text-[#E63946] shrink-0" />
+                {COMPANY_INFO.infoEmail}
+              </a>
+              <a
                 href={`mailto:${COMPANY_INFO.email}`}
                 className="flex items-center gap-2.5 text-zinc-300 hover:text-[#E63946] transition-colors"
               >
